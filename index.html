@@ -3,213 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAMENISHIKI | Official Portfolio</title>
+    <title>PORTFOLIO | SAMENISHIKI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --gold-primary: #d4af37; /* 落ち着いた真鍮色 */
-            --gold-soft: #b89b5e;
-            --bg-dark: #0a0a0a;
-            --card-bg: rgba(255, 255, 255, 0.03);
-            --text-main: #e0e0e0;
-            --text-dim: #888;
+            --intellectual-yellow: #c5a059; /* 知的なゴールド・イエロー */
+            --bg-white: #ffffff;
+            --grid-color: rgba(0, 0, 0, 0.03);
+            --text-main: #1a1a1a;
+            --text-sub: #666;
+            --border-light: #eee;
         }
 
         body { 
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
-            line-height: 1.8; 
+            font-family: 'Inter', 'Noto Sans JP', sans-serif; 
+            line-height: 1.7; 
             color: var(--text-main);
-            background-color: var(--bg-dark);
+            background-color: var(--bg-white);
+            /* 方眼紙のような繊細なグリッド背景 */
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
             margin: 0;
             padding: 0;
-            /* Manus風の動的な広がりを感じさせる背景グラデーション */
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 40%),
-                #050505;
-            background-attachment: fixed;
+            word-break: break-all;
         }
 
-        .container {
-            max-width: 900px;
+        .page-container {
+            max-width: 800px;
             margin: 0 auto;
-            padding: 100px 30px;
+            padding: 120px 40px;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
         }
 
-        /* ヘッダー：圧倒的な存在感 */
+        /* 1. COVER SECTION */
         header { 
-            margin-bottom: 120px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 60px;
+            margin-bottom: 100px;
             position: relative;
+        }
+        .cover-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            color: var(--intellectual-yellow);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
         }
         h1 { 
             font-size: 4.5rem; 
             margin: 0; 
-            color: #fff; 
             font-weight: 800;
-            letter-spacing: -3px;
+            letter-spacing: -0.05em;
             line-height: 1;
-            /* 文字にわずかな光彩を付与 */
-            text-shadow: 0 0 30px rgba(255,255,255,0.1);
         }
-        .subtitle { 
-            font-size: 1rem; 
-            color: var(--gold-soft);
-            margin-top: 20px; 
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 5px;
+        .tagline { 
+            font-size: 1.4rem; 
+            margin-top: 30px; 
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .job-title {
+            font-size: 1rem;
+            color: var(--text-sub);
+            margin-top: 10px;
+        }
+        .author {
+            margin-top: 60px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            font-size: 1.1rem;
+        }
+
+        /* SECTION COMMON */
+        section { margin-bottom: 120px; }
+        .section-num {
+            font-size: 0.9rem;
+            color: var(--intellectual-yellow);
+            font-weight: 800;
+            margin-bottom: 10px;
             display: block;
         }
-
-        /* セクション：境界線を消し、余白で物語を作る */
-        section { margin-bottom: 100px; }
         h2 { 
-            font-size: 0.9rem; 
-            color: var(--text-dim);
+            font-size: 1.8rem; 
             margin-bottom: 40px; 
-            font-weight: 400;
-            text-transform: uppercase;
-            letter-spacing: 3px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            border-left: 4px solid var(--intellectual-yellow);
+            padding-left: 20px;
+        }
+
+        /* 2. PROFILE & SKILLS */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .skill-item h3 {
+            font-size: 1.1rem;
+            color: var(--intellectual-yellow);
+            margin-bottom: 10px;
+        }
+        .skill-item p {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* 3. WORKS ARCHIVE */
+        .work-list {
+            list-style: none;
+            padding: 0;
+        }
+        .work-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-light);
             display: flex;
+            justify-content: space-between;
             align-items: center;
         }
-        h2::after {
-            content: "";
-            height: 1px;
-            flex: 1;
-            background: linear-gradient(to right, #333, transparent);
-            margin-left: 20px;
-        }
-
-        /* カード：ガラスのような質感（Glassmorphism） */
-        .content-card { 
-            background: var(--card-bg);
-            padding: 40px; 
-            border-radius: 1px; 
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px); /* 背後をぼかすことで高級感を演出 */
-            transition: all 0.4s ease;
-        }
-        .content-card:hover {
-            border-color: rgba(212, 175, 55, 0.3);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .role-title {
-            font-size: 1.5rem;
-            color: #fff;
-            margin-bottom: 20px;
+        .work-category {
+            font-size: 0.75rem;
+            background: #f4f4f4;
+            padding: 4px 10px;
+            border-radius: 2px;
             font-weight: 600;
+            margin-right: 15px;
         }
+        .work-title { font-weight: 500; flex: 1; }
 
-        ul { padding: 0; list-style: none; }
-        li { 
-            margin-bottom: 20px; 
-            color: #ccc;
-            padding-left: 25px;
-            position: relative;
+        /* 4. POLICY */
+        .policy-card {
+            background: #fafafa;
+            padding: 30px;
+            border: 1px solid var(--border-light);
+            margin-bottom: 15px;
         }
-        li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 12px;
-            width: 12px;
-            height: 1px;
-            background: var(--gold-primary);
-        }
-
-        /* タグ：洗練されたタイポグラフィ */
-        .tag { 
-            display: inline-block; 
-            border: 1px solid var(--gold-soft);
-            color: var(--gold-soft);
-            padding: 4px 16px; 
-            font-size: 0.75rem; 
-            margin-right: 12px; 
-            margin-bottom: 12px; 
-            font-weight: 600;
-            letter-spacing: 1px;
-            transition: 0.3s;
-        }
-        .tag:hover {
-            background: var(--gold-soft);
-            color: #000;
-        }
+        .policy-card h3 { font-size: 1rem; margin-top: 0; }
 
         footer { 
             text-align: center; 
             margin-top: 150px; 
-            color: #444; 
+            color: #ccc; 
             font-size: 0.7rem; 
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            letter-spacing: 0.2em;
         }
 
-        strong { color: #fff; font-weight: 600; }
-        .accent { color: var(--gold-primary); }
-
         @media (max-width: 600px) {
-            h1 { font-size: 3rem; letter-spacing: -1px; }
-            .container { padding: 60px 20px; }
+            h1 { font-size: 3rem; }
+            .tagline { font-size: 1.1rem; }
+            .page-container { padding: 60px 20px; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
+<div class="page-container">
     <header>
-        <span class="subtitle">Engineer & Storyteller</span>
-        <h1>SAMENISHIKI</h1>
+        <span class="cover-label">SAMENISHIKI OFFICIAL</span>
+        <h1>PORTFOLIO</h1>
+        <p class="tagline">論理で組み、感情を動かす。</p>
+        <p class="job-title">エンジニアリング視点を持つ、シナリオ＆テクニカルライター</p>
+        <p class="author">サメニシキ / SAMENISHIKI</p>
     </header>
 
-    <section id="profile">
-        <h2>Identity</h2>
-        <div class="content-card">
-            <p class="role-title">サメニシキ</p>
-            <p>エンジニアリング視点を持つシナリオ＆テクニカルライター 論理で組み、感情を動かす文章を提供します。</p<>
-            <p>現役ITエンジニアとして10年以上の経験を持ちながら、ライター・Webライターとしても活動するクロスオーバー型クリエイターです。
-            <p>エンジニアリング業務で培った「構造把握力」と「論理的思考」、そして数々のシナリオ制作で磨いた「構成力」と「感情設計」を掛け合わせ、読者の心を動かす文章を設計します。</p>
-            <p>現在、<span class="accent">応用情報技術者（2026年合格目標）</span>の学習も進めており、常に最新の技術知識をアップデートしています。SEO記事からYouTubeシナリオ、テクニカルドキュメントまで、幅広いライティング業務に対応可能です。</p>
-        </div>
-    </section>
-
-    <section id="writing">
-        <h2>Expertise: Script Writing</h2>
-        <div class="content-card">
-            <p class="role-title">YouTube Script Design</p>
-            <ul>
-                <li><strong>構造：</strong> 8,000字の長尺でも視聴維持率を落とさない、計算された「対比」と「伏線」。</li>
-                <li><strong>独創：</strong> 既存のテンプレート（録音・警察等）を脱却し、論理的な逆転劇を設計。</li>
-                <li><strong>俗性：</strong> AIには不可能な、独自の主観考察と日常に接続する「教訓」の付与。</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="engineering">
-        <h2>Expertise: Engineering</h2>
-        <div class="content-card">
-            <div class="tags">
-                <span class="tag">TESTER</span>
-                <span class="tag">C# DEBUGGING</span>
-                <span class="tag">TECHNICAL DOCS</span>
-                <span class="tag">SEQUENCE DESIGN</span>
+    <section>
+        <span class="section-num">01.</span>
+        <h2>PROFILE & CORE SKILLS</h2>
+        <p>現役エンジニアとしての論理的思考と、ドラマチックな構成力を掛け合わせたライティングを提供します。</p>
+        
+        <div class="skill-grid">
+            <div class="skill-item">
+                <h3>Logical</h3>
+                <p>エンジニア経験に基づくIT知識、徹底したデバッグ（校閲）。</p>
             </div>
-            <p style="margin-top:25px;">技術的な自信と実務能力を両立。不具合の深層を突くデバッグ、および正確な業務フロー構築を強みとします。</p>
+            <div class="skill-item">
+                <h3>Narrative</h3>
+                <p>スカッと系シナリオでの伏線回収、視聴維持率の追求。</p>
+            </div>
+            <div class="skill-item">
+                <h3>Continuity</h3>
+                <p>長期的なブログ運営による、読者視点の言語化能力。</p>
+            </div>
         </div>
     </section>
 
-    <section id="vision">
-        <h2>Vision</h2>
-        <div class="content-card">
-            <p>技術を「趣味のように楽しむ」境地を目指し、対応領域を拡張し続けること。そして、堅実な資産形成を通じて、真の意味での「経済的・精神的自由」を確立すること。</p>
+    <section>
+        <span class="section-num">02.</span>
+        <h2>WORKS ARCHIVE</h2>
+        <ul class="work-list">
+            <li>
+                <span class="work-category">エンタメ</span>
+                <span class="work-title">スカッと系動画シナリオ（プロット〜脚本）</span>
+            </li>
+            <li>
+                <span class="work-category">テクニカル</span>
+                <span class="work-title">IT技術解説・学習コラム（応用情報の知見活用）</span>
+            </li>
+            <li>
+                <span class="work-category">メディア</span>
+                <span class="work-title">個人ブログ『みみーるのブログ』（継続性の証明）</span>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <span class="section-num">03.</span>
+        <h2>WORKFLOW & POLICY</h2>
+        <div class="policy-card">
+            <h3>マイルストーンによる進捗管理</h3>
+            <p>エンジニアリングの現場で培った工程管理手法をライティングに適用。遅延のない確実な納品をお約束します。</p>
+        </div>
+        <div class="policy-card">
+            <h3>エンジニア流の品質デバッグ</h3>
+            <p>独自のチェックリストに基づき、論理的な矛盾や不整合を徹底的に排除。精度の高い原稿を仕上げます。</p>
+        </div>
+        <div class="policy-card">
+            <h3>クライアント・ファーストの連携</h3>
+            <p>迅速なレスポンスと柔軟な修正対応。ビジネスパートナーとしての円滑なコミュニケーションを重視します。</p>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 SAMENISHIKI. PROUDLY HOSTED ON GITHUB.</p>
+        <p>&copy; 2026 SAMENISHIKI. ALL RIGHTS RESERVED.</p>
     </footer>
 </div>
 
