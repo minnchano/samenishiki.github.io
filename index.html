@@ -3,60 +3,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>サメニシキ ポートフォリオ | エンジニア×ライター</title>
+    <title>SAMENISHIKI | Official Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #fdfdfd; }
-        header { background-color: #fff200; padding: 40px 20px; text-align: center; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        h1 { margin: 0; color: #333; font-size: 2.5em; }
-        .tagline { font-size: 1.2em; color: #555; margin-top: 10px; }
-        section { background: white; padding: 25px; margin-bottom: 20px; border-radius: 8px; border-left: 5px solid #fff200; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; color: #444; }
-        .skill-tag { display: inline-block; background: #eee; padding: 5px 15px; margin: 5px; border-radius: 20px; font-size: 0.9em; }
-        .highlight { font-weight: bold; color: #d32f2f; }
-        footer { text-align: center; margin-top: 50px; color: #888; font-size: 0.8em; }
+        :root {
+            --gold-primary: #d4af37; /* 落ち着いた真鍮色 */
+            --gold-soft: #b89b5e;
+            --bg-dark: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text-main: #e0e0e0;
+            --text-dim: #888;
+        }
+
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            line-height: 1.8; 
+            color: var(--text-main);
+            background-color: var(--bg-dark);
+            margin: 0;
+            padding: 0;
+            /* Manus風の動的な広がりを感じさせる背景グラデーション */
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 40%),
+                #050505;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 30px;
+        }
+
+        /* ヘッダー：圧倒的な存在感 */
+        header { 
+            margin-bottom: 120px;
+            position: relative;
+        }
+        h1 { 
+            font-size: 4.5rem; 
+            margin: 0; 
+            color: #fff; 
+            font-weight: 800;
+            letter-spacing: -3px;
+            line-height: 1;
+            /* 文字にわずかな光彩を付与 */
+            text-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+        .subtitle { 
+            font-size: 1rem; 
+            color: var(--gold-soft);
+            margin-top: 20px; 
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            display: block;
+        }
+
+        /* セクション：境界線を消し、余白で物語を作る */
+        section { margin-bottom: 100px; }
+        h2 { 
+            font-size: 0.9rem; 
+            color: var(--text-dim);
+            margin-bottom: 40px; 
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+        }
+        h2::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(to right, #333, transparent);
+            margin-left: 20px;
+        }
+
+        /* カード：ガラスのような質感（Glassmorphism） */
+        .content-card { 
+            background: var(--card-bg);
+            padding: 40px; 
+            border-radius: 1px; 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px); /* 背後をぼかすことで高級感を演出 */
+            transition: all 0.4s ease;
+        }
+        .content-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .role-title {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        ul { padding: 0; list-style: none; }
+        li { 
+            margin-bottom: 20px; 
+            color: #ccc;
+            padding-left: 25px;
+            position: relative;
+        }
+        li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 12px;
+            height: 1px;
+            background: var(--gold-primary);
+        }
+
+        /* タグ：洗練されたタイポグラフィ */
+        .tag { 
+            display: inline-block; 
+            border: 1px solid var(--gold-soft);
+            color: var(--gold-soft);
+            padding: 4px 16px; 
+            font-size: 0.75rem; 
+            margin-right: 12px; 
+            margin-bottom: 12px; 
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .tag:hover {
+            background: var(--gold-soft);
+            color: #000;
+        }
+
+        footer { 
+            text-align: center; 
+            margin-top: 150px; 
+            color: #444; 
+            font-size: 0.7rem; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        strong { color: #fff; font-weight: 600; }
+        .accent { color: var(--gold-primary); }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 3rem; letter-spacing: -1px; }
+            .container { padding: 60px 20px; }
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>サメニシキ (SAMENISHIKI)</h1>
-    <p class="tagline">エンジニア × スカッと系ライター</p>
-</header>
+<div class="container">
+    <header>
+        <span class="subtitle">Engineer & Storyteller</span>
+        <h1>SAMENISHIKI</h1>
+    </header>
 
-<section id="about">
-    <h2>プロフィール</h2>
-    <p>会社員として働きながら、副業で<strong>エンジニア兼ライター</strong>として活動しています。
-    現在、応用情報技術者試験の合格に向けて勉強中（特にセキュリティ・ネットワーク分野を強化中）です。</p>
-</section>
+    <section id="profile">
+        <h2>Identity</h2>
+        <div class="content-card">
+            <p class="role-title">サメニシキ</p>
+            <p>ITエンジニアの緻密なロジックと、ライターの熱量あるストーリーテリング。二つの視点を融合させ、単なる情報伝達を超えた「価値あるコンテンツ」を構築します。</p>
+            <p>現在、<span class="accent">応用情報技術者（2026年合格目標）</span>として、システムの深層理解とセキュリティ領域の専門性を研鑽中。</p>
+        </div>
+    </section>
 
-<section id="writer">
-    <h2>ライター実績：スカッと系ストーリー</h2>
-    <p>視聴者を最後まで飽きさせない、スリリングな逆転劇を得意としています。</p>
-    <ul>
-        <li><span class="highlight">独自の展開：</span> 録音や警察に頼らない、意表を突く解決策を提示します。</li>
-        <li>クラウドワークスでの豊富な経験（コツコツ型・厳選型の両方に対応）。</li>
-        <li>短い案件から長編まで、納期を厳守して対応いたします。</li>
-    </ul>
-</section>
+    <section id="writing">
+        <h2>Expertise: Script Writing</h2>
+        <div class="content-card">
+            <p class="role-title">YouTube Script Design</p>
+            <ul>
+                <li><strong>構造：</strong> 8,000字の長尺でも視聴維持率を落とさない、計算された「対比」と「伏線」。</li>
+                <li><strong>独創：</strong> 既存のテンプレート（録音・警察等）を脱却し、論理的な逆転劇を設計。</li>
+                <li><strong>俗性：</strong> AIには不可能な、独自の主観考察と日常に接続する「教訓」の付与。</li>
+            </ul>
+        </div>
+    </section>
 
-<section id="engineer">
-    <h2>エンジニアスキル</h2>
-    <p>技術力を高め、幅広い対応ができるエンジニアを目指しています。</p>
-    <div class="skill-tags">
-        <span class="skill-tag">デバッグ（迅速な解決）</span>
-        <span class="skill-tag">Web開発</span>
-        <span class="skill-tag">応用情報技術者（勉強中）</span>
-    </div>
-</section>
+    <section id="engineering">
+        <h2>Expertise: Engineering</h2>
+        <div class="content-card">
+            <div class="tags">
+                <span class="tag">TESTER</span>
+                <span class="tag">C# DEBUGGING</span>
+                <span class="tag">TECHNICAL DOCS</span>
+                <span class="tag">SEQUENCE DESIGN</span>
+            </div>
+            <p style="margin-top:25px;">技術的な自信と実務能力を両立。不具合の深層を突くデバッグ、および正確な業務フロー構築を強みとします。</p>
+        </div>
+    </section>
 
-<section id="contact">
-    <h2>お問い合わせ</h2>
-    <p>お仕事のご相談は、クラウドワークスまたは各種SNSよりお願いいたします。</p>
-</section>
+    <section id="vision">
+        <h2>Vision</h2>
+        <div class="content-card">
+            <p>技術を「趣味のように楽しむ」境地を目指し、対応領域を拡張し続けること。そして、堅実な資産形成を通じて、真の意味での「経済的・精神的自由」を確立すること。</p>
+        </div>
+    </section>
 
-<footer>
-    &copy; 2026 サメニシキ. All Rights Reserved.
-</footer>
+    <footer>
+        <p>&copy; 2026 SAMENISHIKI. PROUDLY HOSTED ON GITHUB.</p>
+    </footer>
+</div>
 
 </body>
 </html>
